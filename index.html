@@ -953,7 +953,7 @@ function openSheet(x,center){
  selectedTerritory={x,center};document.getElementById('sheet').classList.add('open');document.getElementById('sheetTitle').textContent=`区域 ${x.n}`;document.getElementById('myMapLink').href=`https://www.google.com/maps/d/viewer?mid=${encodeURIComponent(x.mid)}`;const tpdf=territoryPdfInfo(x.n);currentTerritoryPdf=tpdf;document.getElementById('territoryPdfLink').disabled=!tpdf;document.getElementById('areaRouteLink').href=`https://www.google.com/maps/dir/?api=1&destination=${center.lat},${center.lng}`;
  renderAutolockBuildings(x.n);
  renderOneRoomBuildings(x.n);
- const areaKey=String(x.n).replace(/^#/, '').padStart(3,'0');const info=parkingInfo[areaKey]||parkingInfo[String(Number(x.n))];document.getElementById('parkingCard').classList.remove('hidden');document.getElementById('parkingNote').textContent=info?info.note:'駐車可能な場所が分かったら、この区域に追加できます。';document.getElementById('parkingMeta').textContent=info?`駐車場情報PDF：${(info.pages||[info.page]).join('・')}ページ`:'';const pdf=document.getElementById('pdfLink');pdf.classList.toggle('hidden',!info);if(info)pdf.href=`./parking-info.pdf#page=${info.page}`;
+ const areaKey=String(x.n).replace(/^#/, '').padStart(3,'0');const info=parkingInfo[areaKey]||parkingInfo[String(Number(x.n))];document.getElementById('parkingCard').classList.remove('hidden');document.getElementById('parkingNote').textContent=info?info.note:'駐車可能な場所が分かったら、この区域に追加できます。';document.getElementById('parkingMeta').textContent=info?`駐車場情報PDF：${(info.pages||[info.page]).join('・')}ページ`:'';const pdf=document.getElementById('pdfLink');pdf.classList.toggle('hidden',!info);if(info)pdf.href=parkingPdfUrl()+`#page=${info.page}`;
  try{updateParkingDistance(x.n,center)}catch(e){reportAreaOpenError(e);document.getElementById('parkingHint').textContent='駐車場所の表示中にエラーが起きました。上のメッセージを確認してください。'}
 }
 function updateParkingDistance(n,center){
@@ -1049,7 +1049,7 @@ const parkingPdfCanvas=document.getElementById('parkingPdfCanvas');
 const parkingPdfHelp=document.getElementById('parkingPdfHelp');
 const parkingPdfScroll=document.getElementById('parkingPdfScroll');
 let parkingPdfDocPromise=null, parkingPdfPages=[],parkingPdfPosition=0,parkingPdfRenderToken=0;
-function parkingPdfUrl(){return new URL('./parking-info.pdf?v=20261107',location.protocol==='file:'?'https://naoto-hata.github.io/territory-map/':window.location.href).href;}
+function parkingPdfUrl(){return new URL('./parking-info.pdf?v=20261231',location.protocol==='file:'?'https://naoto-hata.github.io/territory-map/':window.location.href).href;}
 async function renderParkingPdfPage(){
  const token=++parkingPdfRenderToken, pageNum=parkingPdfPages[parkingPdfPosition];
  const label=`${parkingPdfPosition+1}/${parkingPdfPages.length}（PDF ${pageNum}ページ）`;
